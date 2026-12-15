@@ -1,0 +1,102 @@
+<section class="pagina">
+  <div class="titulo">
+    <div>
+      <h1>Pedidos de impresión</h1>
+      @if (resumen(); as r) {
+        <p class="suave">{{ r.porEntregar | currency: 'USD' : 'symbol-narrow' }} en trabajos por entregar</p>
+      }
+    </div>
+    <a class="boton principal" routerLink="/pedidos/nuevo">Nuevo pedido</a>
+  </div>
+
+  @if (franja().length) {
+    <div class="franja" role="group" aria-label="Filtrar por estado">
+      @for (tramo of franja(); track tramo.estado) {
+        <button type="button" [class]="'tramo ' + (tramo.estado | lowercase)" [style.flex-grow]="tramo.cantidad + 1"
+                [attr.aria-pressed]="estado() === tramo.estado" [class.apagado]="estado() && estado() !== tramo.estado"
+                (click)="filtrar(tramo.estado)">
+          <strong>{{ tramo.cantidad }}</strong> {{ tramo.nombre }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="herramientas">
+    <label class="campo buscador">
+      <span>Buscar por código o cliente</span>
+      <input type="search" [formControl]="buscador" placeholder="IMP-0003 o Andrea">
+    </label>
+    @if (estado() || buscador.value) {
+      <button type="button" class="boton texto" (click)="limpiarFiltros()">Quitar filtros</button>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="aviso error" role="alert">{{ error() }}</p>
+  }
+  @if (exito()) {
+    <p class="aviso exito" role="status">{{ exito() }}</p>
+  }
+
+  @if (datos(); as d) {
+    @if (d.contenido.length) {
+      <div class="hoja tabla" [class.cargando]="cargando()">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th><th>Cliente</th><th>Tipo de trabajo</th><th class="num">Cantidad</th>
+              <th>Fecha</th><th class="num">Total</th><th>Estado</th><th><span class="oculto">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of d.contenido; track p.id) {
+              <tr>
+                <td class="codigo">{{ p.codigo }}</td>
+                <td class="cliente">{{ p.clienteNombre }}</td>
+                <td data-titulo="Trabajo">{{ p.tipoTrabajoNombre }}</td>
+                <td data-titulo="Cantidad" class="num">{{ p.cantidad }}</td>
+                <td data-titulo="Fecha">{{ p.fechaPedido | date: 'dd/MM/yyyy' }}</td>
+                <td data-titulo="Total" class="num">{{ p.total | currency: 'USD' : 'symbol-narrow' }}</td>
+                <td data-titulo="Estado"><span [class]="'estado ' + (p.estado | lowercase)">{{ p.estado | titlecase }}</span></td>
+                <td class="acciones">
+                  <a class="boton texto" [routerLink]="['/pedidos', p.id, 'editar']" [attr.aria-label]="'Editar ' + p.codigo">Editar</a>
+                  @if (auth.esAdmin()) {
+                    <button type="button" class="boton texto peligro" (click)="pedirConfirmacion(p)"
+                            [attr.aria-label]="'Eliminar ' + p.codigo">Eliminar</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <nav class="paginador" aria-label="Páginas del listado">
+        <span class="suave">{{ d.totalElementos }} {{ d.totalElementos === 1 ? 'pedido' : 'pedidos' }}</span>
+        @if (d.totalPaginas > 1) {
+          <button type="button" class="boton" [disabled]="d.pagina === 0" (click)="irAPagina(d.pagina - 1)">Anterior</button>
+          <span>Página {{ d.pagina + 1 }} de {{ d.totalPaginas }}</span>
+          <button type="button" class="boton" [disabled]="d.pagina + 1 >= d.totalPaginas" (click)="irAPagina(d.pagina + 1)">Siguiente</button>
+        }
+      </nav>
+    } @else {
+      <div class="hoja vacio">
+        @if (estado() || buscador.value) {
+          <p>Ningún pedido coincide con la búsqueda.</p>
+        } @else {
+          <p>Todavía no hay pedidos. Registra el primero con «Nuevo pedido».</p>
+        }
+      </div>
+    }
+  } @else if (cargando()) {
+    <p class="suave" role="status">Cargando pedidos…</p>
+  }
+
+  <dialog #dialogo aria-labelledby="titulo-eliminar">
+    <h2 id="titulo-eliminar">¿Eliminar el pedido {{ porEliminar()?.codigo }}?</h2>
+    <p>Es de {{ porEliminar()?.clienteNombre }}. Esta acción no se puede deshacer.</p>
+    <div class="botones">
+      <button type="button" class="boton" (click)="dialogo.close()">Cancelar</button>
+      <button type="button" class="boton principal peligro" (click)="eliminar()">Eliminar pedido</button>
+    </div>
+  </dialog>
+</section>

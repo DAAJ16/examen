@@ -1,0 +1,26 @@
+<section class="login">
+  <form class="hoja" [formGroup]="form" (ngSubmit)="entrar()">
+    <span class="tintas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <h1>Centro de copiado</h1>
+    <p class="suave">Ingresa para gestionar los pedidos de impresión.</p>
+
+    @if (error()) {
+      <p class="aviso error" role="alert">{{ error() }}</p>
+    } @else if (vencida()) {
+      <p class="aviso" role="status">Tu sesión terminó. Vuelve a ingresar.</p>
+    }
+
+    <label class="campo">
+      <span>Usuario</span>
+      <input formControlName="usuario" autocomplete="username" autocapitalize="none">
+    </label>
+    <label class="campo">
+      <span>Clave</span>
+      <input type="password" formControlName="clave" autocomplete="current-password">
+    </label>
+
+    <button class="boton principal" [disabled]="form.invalid || enviando()">
+      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</section>

@@ -1,0 +1,73 @@
+<section class="pagina angosta">
+  <a class="volver" routerLink="/pedidos">Volver a pedidos</a>
+  <h1>{{ id() ? 'Editar pedido ' + (original()?.codigo ?? '') : 'Nuevo pedido' }}</h1>
+
+  @if (original()?.estado === 'ENTREGADO') {
+    <p class="aviso" role="status">Este pedido ya fue entregado. El servidor no permite editarlo ni eliminarlo.</p>
+  }
+  @if (error()) {
+    <p class="aviso error" role="alert">{{ error() }}</p>
+  }
+
+  <form class="hoja formulario" [formGroup]="form" (ngSubmit)="guardar()">
+    <label class="campo">
+      <span>Código</span>
+      <input class="mono" formControlName="codigo" maxlength="8" autocomplete="off"
+             [attr.aria-invalid]="!!mensaje('codigo')" aria-describedby="e-codigo">
+      <small id="e-codigo" class="fallo">{{ mensaje('codigo') }}</small>
+    </label>
+
+    <label class="campo">
+      <span>Fecha del pedido</span>
+      <input type="date" formControlName="fechaPedido"
+             [attr.aria-invalid]="!!mensaje('fechaPedido')" aria-describedby="e-fecha">
+      <small id="e-fecha" class="fallo">{{ mensaje('fechaPedido') }}</small>
+    </label>
+
+    <label class="campo ancho">
+      <span>Cliente</span>
+      <input formControlName="clienteNombre" autocomplete="off"
+             [attr.aria-invalid]="!!mensaje('clienteNombre')" aria-describedby="e-cliente">
+      <small id="e-cliente" class="fallo">{{ mensaje('clienteNombre') }}</small>
+    </label>
+
+    <label class="campo ancho">
+      <span>Tipo de trabajo</span>
+      <select formControlName="tipoTrabajoId"
+              [attr.aria-invalid]="!!mensaje('tipoTrabajoId')" aria-describedby="e-tipo">
+        <option [ngValue]="null" disabled>Elige un tipo de trabajo</option>
+        @for (t of tipos(); track t.id) {
+          <option [ngValue]="t.id">{{ t.nombre }} ({{ t.precioUnitario | currency: 'USD' : 'symbol-narrow' }} c/u)</option>
+        }
+      </select>
+      <small id="e-tipo" class="fallo">{{ mensaje('tipoTrabajoId') }}</small>
+    </label>
+
+    <label class="campo">
+      <span>Cantidad</span>
+      <input type="number" formControlName="cantidad" min="1" max="5000" step="1" inputmode="numeric"
+             [attr.aria-invalid]="!!mensaje('cantidad')" aria-describedby="e-cantidad">
+      <small id="e-cantidad" class="fallo">{{ mensaje('cantidad') }}</small>
+    </label>
+
+    <label class="campo">
+      <span>Estado</span>
+      <select formControlName="estado">
+        @for (e of estados; track e) {
+          <option [ngValue]="e">{{ e | titlecase }}</option>
+        }
+      </select>
+      <small class="fallo">{{ mensaje('estado') }}</small>
+    </label>
+
+    <div class="pie ancho">
+      <p class="total">Total <output>{{ total() | currency: 'USD' : 'symbol-narrow' }}</output></p>
+      <div class="botones">
+        <a class="boton" routerLink="/pedidos">Cancelar</a>
+        <button class="boton principal" [disabled]="form.invalid || guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

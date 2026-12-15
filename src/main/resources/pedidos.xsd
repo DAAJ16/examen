@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contrato SOAP: de este esquema Spring-WS genera el WSDL -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://itq.edu.ec/centro-copiado/pedidos"
+           targetNamespace="http://itq.edu.ec/centro-copiado/pedidos"
+           elementFormDefault="qualified">
+
+    <xs:element name="consultarPedidoPorCodigoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="codigo" type="tns:codigoPedido"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="consultarPedidoPorCodigoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pedido" type="tns:pedido"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="pedido">
+        <xs:sequence>
+            <xs:element name="codigo" type="tns:codigoPedido"/>
+            <xs:element name="clienteNombre" type="xs:string"/>
+            <xs:element name="tipoTrabajo" type="xs:string"/>
+            <xs:element name="precioUnitario" type="xs:decimal"/>
+            <xs:element name="cantidad" type="xs:int"/>
+            <xs:element name="fechaPedido" type="xs:date"/>
+            <xs:element name="total" type="xs:decimal"/>
+            <xs:element name="estado" type="tns:estadoPedido"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="codigoPedido">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="IMP-[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="estadoPedido">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PENDIENTE"/>
+            <xs:enumeration value="LISTO"/>
+            <xs:enumeration value="ENTREGADO"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

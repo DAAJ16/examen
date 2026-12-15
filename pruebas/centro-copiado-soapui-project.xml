@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project name="Centro de copiado - SOAP" resourceRoot="" soapui-version="5.7.2" xmlns:con="http://eviware.com/soapui/config"><con:settings/>
+<con:interface xsi:type="con:WsdlInterface" wsaVersion="NONE" name="PedidosPortSoap11" type="wsdl" bindingName="{http://itq.edu.ec/centro-copiado/pedidos}PedidosPortSoap11" soapVersion="1_1" anonymous="optional" definition="http://localhost:8080/ws/pedidos?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/>
+<con:endpoints><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint></con:endpoints>
+<con:operation isOneWay="false" action="" name="consultarPedidoPorCodigo" bindingOperationName="consultarPedidoPorCodigo" type="Request-Response" inputName="consultarPedidoPorCodigoRequest" outputName="consultarPedidoPorCodigoResponse" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call name="Codigo existente"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-0001</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call><con:call name="Codigo inexistente - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-9999</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call><con:call name="Codigo sin formato - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>hola</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call><con:call name="Sin usuario - 401"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-0001</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface>
+<con:testSuite name="Pruebas SOAP"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="consultarPedidoPorCodigo" searchProperties="true"><con:settings/><con:testStep type="request" name="Codigo existente"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>PedidosPortSoap11</con:interface><con:operation>consultarPedidoPorCodigo</con:operation><con:request name="Codigo existente"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-0001</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Fault Assertion" name="No es SOAP Fault"/><con:assertion type="Valid HTTP Status Codes" name="HTTP 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="Simple Contains" name="Contiene ENTREGADO"><con:configuration><token>ENTREGADO</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:testStep type="request" name="Codigo inexistente - SOAP Fault"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>PedidosPortSoap11</con:interface><con:operation>consultarPedidoPorCodigo</con:operation><con:request name="Codigo inexistente - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-9999</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Not SOAP Fault Assertion" name="Es SOAP Fault"/><con:assertion type="Valid HTTP Status Codes" name="HTTP 500"><con:configuration><codes>500</codes></con:configuration></con:assertion><con:assertion type="Simple Contains" name="Contiene No existe un pedido"><con:configuration><token>No existe un pedido</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:testStep type="request" name="Codigo sin formato - SOAP Fault"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>PedidosPortSoap11</con:interface><con:operation>consultarPedidoPorCodigo</con:operation><con:request name="Codigo sin formato - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>hola</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Not SOAP Fault Assertion" name="Es SOAP Fault"/><con:assertion type="Valid HTTP Status Codes" name="HTTP 500"><con:configuration><codes>500</codes></con:configuration></con:assertion><con:credentials><con:username>operador</con:username><con:password>Operador.2026</con:password><con:selectedAuthProfile>Basic</con:selectedAuthProfile><con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes><con:preemptive>true</con:preemptive><con:authType>Preemptive</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:testStep type="request" name="Sin usuario - 401"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>PedidosPortSoap11</con:interface><con:operation>consultarPedidoPorCodigo</con:operation><con:request name="Sin usuario - 401"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/ws/pedidos</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ped="http://itq.edu.ec/centro-copiado/pedidos">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ped:consultarPedidoPorCodigoRequest>
+         <ped:codigo>IMP-0001</ped:codigo>
+      </ped:consultarPedidoPorCodigoRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Valid HTTP Status Codes" name="HTTP 401"><con:configuration><codes>401</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite>
+<con:properties/><con:wssContainer/></con:soapui-project>
